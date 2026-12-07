@@ -1,0 +1,12 @@
+# Build output and dependencies
+**/dist
+**/coverage
+**/node_modules
+package-lock.json
+
+# Python service (formatted by Ruff)
+analytics/
+
+# Academic and planning documents are hand-maintained; never reformat them
+docs/
+README.md

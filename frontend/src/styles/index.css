@@ -1,0 +1,203 @@
+@import 'tailwindcss';
+
+/*
+ * EventOS — Navy Acid design tokens (DECISIONS.md DS-01 to DS-03a).
+ * Components must use these tokens (e.g. bg-background, text-accent-strong),
+ * never raw hex values.
+ */
+
+/* Dark theme — the default. */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #071426;
+  --card: #101f32;
+  --elevated: #172a40;
+  --border: #27394d;
+  --foreground: #f4f7fa; /* primary text */
+  --muted-foreground: #a5b4c5; /* secondary text */
+  --accent: #c5f542; /* accent: works as text and as a fill */
+  --accent-strong: #c5f542; /* dark accent is text-safe (11.5–14.5:1) */
+  --accent-foreground: #071426; /* navy text on accent fills (14.5:1) */
+  --muted-accent: #a4c936;
+  /* Errors (approved 2026-11-17): 7.1–8.1:1 on every dark surface, incl. --danger-surface. */
+  --danger: #ff8a80;
+  --danger-surface: #2a1b2a;
+}
+
+/* Light theme. Usage rules (DS-03a; CON-01 resolved):
+ * 1. --accent (#83AA16) is a FILL ONLY; text/icons on it use --accent-foreground (navy, 6.05:1).
+ * 2. Accent text, links, icons, focus indicators and chart elements use --accent-strong (#5A750F).
+ * 3. --muted-accent (#DCE9B9) backgrounds use navy --foreground text only.
+ * 4. --muted-foreground (#5E6D7D) is fine on background, card and elevated surfaces. */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --background: #f4f6f3;
+  --card: #ffffff;
+  --elevated: #e9eef2;
+  --border: #d7dfe3;
+  --foreground: #102033;
+  --muted-foreground: #5e6d7d;
+  --accent: #83aa16;
+  --accent-strong: #5a750f;
+  --accent-foreground: #102033;
+  --muted-accent: #dce9b9;
+  /* Errors (approved 2026-11-17): 5.6–6.6:1 on every light surface, incl. --danger-surface;
+   * secondary text on --danger-surface is 4.64:1. */
+  --danger: #b42318;
+  --danger-surface: #fdecea;
+}
+
+/* Printed reports (DEF-03) always use the approved light tokens: paper is white, and the
+ * dark theme's light text would be unreadable on it. No token values change. */
+@media print {
+  :root,
+  :root[data-theme='dark'],
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --background: #f4f6f3;
+    --card: #ffffff;
+    --elevated: #e9eef2;
+    --border: #d7dfe3;
+    --foreground: #102033;
+    --muted-foreground: #5e6d7d;
+    --accent: #83aa16;
+    --accent-strong: #5a750f;
+    --accent-foreground: #102033;
+    --muted-accent: #dce9b9;
+    --danger: #b42318;
+    --danger-surface: #fdecea;
+  }
+}
+
+/* Wordmark reveal (DEF-11): CSS only; disabled by the reduced-motion rule below. */
+@keyframes wordmark-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.15em) scale(0.92);
+  }
+}
+.wordmark-os {
+  display: inline-block;
+  animation: wordmark-reveal 480ms cubic-bezier(0.2, 0.8, 0.2, 1) 120ms both;
+}
+
+/* Unread-messages badge: a soft pulsing glow. With reduced motion the animation is cut to
+ * one instant frame, leaving the static ring (the count itself carries the meaning). */
+@keyframes message-glow {
+  50% {
+    box-shadow:
+      0 0 0 2px var(--background),
+      0 0 10px 3px var(--accent-strong);
+  }
+}
+.message-glow {
+  box-shadow:
+    0 0 0 2px var(--background),
+    0 0 4px 1px var(--accent-strong);
+  animation: message-glow 1.8s ease-in-out infinite;
+}
+
+/* Side menu (phones and tablets): slides in from the left; reduced motion makes it instant. */
+@keyframes side-menu-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+.side-menu[open] {
+  animation: side-menu-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Chat background: a faint dot grid behind the bubbles (decorative; bubbles carry their own
+ * contrast). */
+.chat-wall {
+  background-color: var(--background);
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Decorative perforated-ticket texture for the sign-in panel. */
+.ticket-pattern {
+  background-image: radial-gradient(circle at 1px 1px, var(--border) 1.5px, transparent 0);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to top, black, transparent 70%);
+  opacity: 0.6;
+}
+
+/* FB-02 / FB-26: event photographs sit on the right of a card and fade into it towards the
+   left. A light, shared treatment (slight desaturation and contrast, a navy wash) keeps
+   different photographs consistent without making them look identical. Text never sits on
+   the photograph's opaque part, so its contrast is the card's own. */
+.event-photo {
+  mask-image: linear-gradient(to left, black 35%, transparent 98%);
+  filter: saturate(0.92) contrast(1.04);
+}
+.event-photo-wash {
+  background:
+    linear-gradient(to left, transparent 30%, var(--card) 96%),
+    color-mix(in oklab, var(--background) 18%, transparent);
+}
+/* Profile cover: fades into the page at the bottom. */
+.cover-photo {
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+
+/* Allow `dark:` utilities to follow the data-theme attribute, not the OS setting. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-elevated: var(--elevated);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted-accent: var(--muted-accent);
+  --color-danger: var(--danger);
+  --color-danger-surface: var(--danger-surface);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  /* Visible focus for keyboard users, using the text-safe accent in both themes (WCAG 2.2 AA). */
+  :focus-visible {
+    outline: 2px solid var(--color-accent-strong);
+    outline-offset: 2px;
+  }
+
+  /* Native date/time pickers follow the theme. */
+  input[type='datetime-local']::-webkit-calendar-picker-indicator {
+    filter: var(--picker-filter, none);
+    cursor: pointer;
+  }
+  :root[data-theme='dark'] {
+    --picker-filter: invert(0.85);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

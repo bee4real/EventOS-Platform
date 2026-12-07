@@ -1,0 +1,24 @@
+# Line endings (2026-11-15). Every text file is stored AND checked out with LF on every system,
+# whatever core.autocrlf says (Git for Windows defaults it to true, which used to turn files
+# into CRLF on checkout). Prettier requires LF ("endOfLine": "lf"), and the CSP in vercel.json
+# allows the inline theme script in frontend/index.html by the SHA-256 of its LF content, so a
+# CRLF checkout broke both locally.
+* text=auto eol=lf
+
+# Binary files: never converted (Git also detects these, but this makes it explicit).
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.zip binary
+*.y4m binary

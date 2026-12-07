@@ -1,0 +1,54 @@
+{
+  "name": "eventos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "EventOS: A Smart Event Management and Analytics Platform (USIU-Africa final-year project)",
+  "type": "module",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "engines": {
+    "node": ">=26.13.1 <27"
+  },
+  "scripts": {
+    "dev:frontend": "npm run dev --workspace frontend",
+    "dev:backend": "npm run dev --workspace backend",
+    "dev:analytics": "cd analytics && .venv\\Scripts\\python.exe -m uvicorn app.main:create_app --factory --reload --host 127.0.0.1 --port 8000",
+    "build": "npm run build --workspace frontend",
+    "preview:frontend": "npm run preview --workspace frontend",
+    "start:backend": "npm run start --workspace backend",
+    "test:backend": "npm run test --workspace backend",
+    "test:db": "npm run test:db --workspace backend",
+    "test:frontend": "npm run test --workspace frontend",
+    "test:e2e": "npm run test:e2e --workspace frontend",
+    "test:e2e:production": "npm run test:e2e:production --workspace frontend",
+    "daraja:check-auth": "npm run daraja:check-auth --workspace backend",
+    "db:check": "npm run db:check --workspace backend",
+    "db:migrate": "npm run db:migrate --workspace backend",
+    "db:rollback": "npm run db:rollback --workspace backend",
+    "db:status": "npm run db:status --workspace backend",
+    "db:make": "npm run db:make --workspace backend --",
+    "db:seed": "npm run db:seed --workspace backend",
+    "user:create-organiser": "npm run user:create-organiser --workspace backend",
+    "user:recovery-code": "npm run user:recovery-code --workspace backend",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint:py": "cd analytics && .venv\\Scripts\\python.exe -m ruff check .",
+    "format:py": "cd analytics && .venv\\Scripts\\python.exe -m ruff format .",
+    "format:check:py": "cd analytics && .venv\\Scripts\\python.exe -m ruff format --check .",
+    "test:py": "cd analytics && .venv\\Scripts\\python.exe -m pytest",
+    "audit:py": "cd analytics && .venv\\Scripts\\python.exe scripts/osv_audit.py",
+    "check": "npm run lint && npm run format:check && npm run lint:py && npm run format:check:py"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.14.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.7",
+    "globals": "17.14.0",
+    "prettier": "3.10.1"
+  }
+}
