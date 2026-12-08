@@ -4,7 +4,6 @@
 
 A final-year undergraduate IT project at the United States International University-Africa (USIU-Africa), by Brandon Waiyaki.
 
-> **Status: planning complete. Implementation has not started.** The features below are *planned*. None of them is implemented yet.
 
 ---
 
